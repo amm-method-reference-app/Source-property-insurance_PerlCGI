@@ -1,0 +1,10 @@
+# Generated demo data and backups: synthetic, but never committed.
+data/
+*.db
+*.db-journal
+# Test and scratch output
+*.log
+run_tests_out.txt
+# Perl build output
+blib/
+Makefile.old

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project summary - Property Insurance Management Demo (Perl CGI)</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background: #e9ecef; margin: 0; color: #222; }
+  header { background: #2b5a8a; color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+  main { max-width: 1000px; margin: 20px auto; padding: 0 12px; }
+  section { background: #fff; border-radius: 6px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  h2 { margin: 0 0 12px; font-size: 18px; color: #2b5a8a; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d0d5db; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; }
+  td.num { text-align: right; white-space: nowrap; }
+  .cards { display: flex; flex-wrap: wrap; gap: 10px; }
+  .card { flex: 1 1 180px; border: 1px solid #d0d5db; border-radius: 6px; padding: 10px 12px; background: #fafbfc; }
+  .card .v { font-size: 24px; font-weight: bold; color: #2b5a8a; }
+  .card .l { font-size: 12px; color: #555; }
+  .note { font-size: 12px; color: #555; margin-top: 8px; }
+  code { font-family: Consolas, monospace; font-size: 13px; }
+  .flow { font-family: Consolas, monospace; font-size: 13px; background: #f3f5f7; padding: 8px; border-radius: 4px; }
+  a { color: #2b5a8a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Property Insurance Management Demo - Project summary</h1>
+  <p>Perl CGI with SQLite (compatibility profile). Synthetic data only. Non-production.</p>
+</header>
+<main>
+
+<section id="at-a-glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="v">1,092</div><div class="l">Test assertions passing (ok), 0 not ok. Exit 0</div></div>
+    <div class="card"><div class="v">10,036</div><div class="l">Perl code lines (app + tests)</div></div>
+    <div class="card"><div class="v">11,991</div><div class="l">Perl physical lines (app + tests)</div></div>
+    <div class="card"><div class="v">429</div><div class="l">SQL code lines (schema, reported separately)</div></div>
+    <div class="card"><div class="v">48</div><div class="l">Database tables; 66 lib modules; 72 screen actions</div></div>
+    <div class="card"><div class="v">Not run</div><div class="l">Historical stack (Perl 5.8 / PostgreSQL 8.0)</div></div>
+  </div>
+  <p class="note">Measured on 2026-12-16 (after the last code edit) by <code>loc_count.sh</code> (output in <code>docs/loc_output.txt</code>) and <code>run_tests.bat</code> (exit 0, <code>ALL SUITES PASSED</code>). Seed counts from <code>bin/init_db.pl</code> on a scratch database.</p>
+</section>
+
+<section id="technology-stack">
+  <h2>Technology stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Version (as tested)</th><th>Notes</th></tr>
+    <tr><td>Language</td><td>Perl</td><td>5.40.5 (portable Strawberry Perl 5.40.5.1)</td><td>Agreed 2000-2005 target was Perl 5.8; not available here. Labeled deviation.</td></tr>
+    <tr><td>Database access</td><td>DBI</td><td>1.645</td><td>Parameterised queries throughout</td></tr>
+    <tr><td>Database</td><td>SQLite via DBD::SQLite</td><td>DBD::SQLite 1.78</td><td>Stands in for PostgreSQL 8.0 (first native Windows server, 2005-01-19). Deviation.</td></tr>
+    <tr><td>Web</td><td>CGI.pm</td><td>4.72</td><td>CGI.pm documents its HTML helpers as deprecated for new work; they are used here for simplicity.</td></tr>
+    <tr><td>Test server</td><td>HTTP::Daemon</td><td>via libwww-perl</td><td>Test-only, loopback, single-threaded</td></tr>
+    <tr><td>Password hashing</td><td>Digest::SHA (PBKDF2-HMAC-SHA256)</td><td>bundled with Perl</td><td>4,000 iterations: demo cost, not production</td></tr>
+    <tr><td>Build and run</td><td>Plain Perl scripts, <code>run_tests.bat</code></td><td>n/a</td><td>No compiler or installer needed</td></tr>
+  </table>
+  <p class="note">Full source and rationale: <a href="../README.md">README.md</a>, <a href="STATUS.md">STATUS.md</a>.</p>
+</section>
+
+<section id="source-size">
+  <h2>Source size and largest files</h2>
+  <table>
+    <tr><th>File</th><th class="num">Physical lines</th><th class="num">Code lines</th></tr>
+    <tr><td>web/pims.cgi</td><td class="num">1,325</td><td class="num">1,300</td></tr>
+    <tr><td>bin/init_db.pl</td><td class="num">390</td><td class="num">310</td></tr>
+    <tr><td>lib/PIMS/Policy.pm</td><td class="num">200</td><td class="num">169</td></tr>
+    <tr><td>t/modules.t</td><td class="num">187</td><td class="num">158</td></tr>
+    <tr><td>lib/PIMS/Jobs.pm</td><td class="num">185</td><td class="num">152</td></tr>
+    <tr><td>lib/PIMS/Security.pm</td><td class="num">175</td><td class="num">145</td></tr>
+    <tr><td>t/scope.t</td><td class="num">159</td><td class="num">138</td></tr>
+    <tr><td>t/acceptance.pl</td><td class="num">173</td><td class="num">134</td></tr>
+    <tr><th>Total Perl (bin, lib, web, t)</th><th class="num">11,991</th><th class="num">10,036</th></tr>
+    <tr><th>Schema (db/schema.sql, reported separately)</th><th class="num">479</th><th class="num">429</th></tr>
+  </table>
+  <p class="note">Method: <code>loc_count.sh</code>. Physical lines are <code>wc -l</code>. Code lines exclude blank lines and comment-only lines (Perl <code>#</code>, SQL <code>--</code>). Design and schema files are counted separately. The reference range for application and test code is 8,500–11,500 code lines; the measured 10,036 is within it.</p>
+</section>
+
+<section id="architecture">
+  <h2>Architecture</h2>
+  <p class="flow">Browser &rarr; web/pims.cgi (session, dispatch) &rarr; lib/PIMS business modules (authorize, validate, transact) &rarr; DBI &rarr; SQLite (db/schema.sql)</p>
+  <table>
+    <tr><th>Area</th><th>Module(s)</th><th>Responsibility</th></tr>
+    <tr><td>Configuration</td><td>PIMS::Config</td><td>Config file plus <code>PIMS_*</code> overrides; relative paths resolved to the project</td></tr>
+    <tr><td>Money and calendar</td><td>PIMS::Money, PIMS::Calendar</td><td>Integer cents; basis points; working days and holidays</td></tr>
+    <tr><td>Database</td><td>PIMS::DB</td><td>Connection; <code>transact</code> commit/rollback; demo-database guard</td></tr>
+    <tr><td>Security and audit</td><td>PIMS::Security, PIMS::Audit, PIMS::Sessions</td><td>PBKDF2 hashing; sessions; lockout; role permissions; audit without secrets</td></tr>
+    <tr><td>Customers</td><td>PIMS::Customer, PIMS::Import, PIMS::Privacy, PIMS::Consent, PIMS::Segments</td><td>Customers, properties, duplicate checks, CSV import, export and anonymisation, consent, segments</td></tr>
+    <tr><td>Policies</td><td>PIMS::Policy, PIMS::Lifecycle, PIMS::ShortRate, PIMS::NoClaims, PIMS::Wording, PIMS::Schedule</td><td>Quote, rating, referral, bind, cancel, reinstate, endorse, renew, refunds, wordings, schedules</td></tr>
+    <tr><td>Claims</td><td>PIMS::Claim, PIMS::Reserves, PIMS::Subrogation, PIMS::Fraud, PIMS::ClaimSLA, PIMS::Adjuster</td><td>Open, reserve, pay, close, fraud, recoveries, SLA, loss adjustment</td></tr>
+    <tr><td>Billing and ledger</td><td>PIMS::Billing, PIMS::Allocation, PIMS::Fees, PIMS::Ledger, PIMS::Tax, PIMS::Collections</td><td>Invoices, payments, allocation, fees, double-entry ledger, premium tax, collections</td></tr>
+    <tr><td>Producers</td><td>PIMS::Producers, PIMS::Payouts</td><td>Producer codes, commission rates, assignment, commission posting and payouts</td></tr>
+    <tr><td>Underwriting and reinsurance</td><td>PIMS::Underwriting, PIMS::Ratings, PIMS::Extras, PIMS::Accumulation, PIMS::Limits, PIMS::PremiumCheck, PIMS::PlanGuard, PIMS::Checklist, PIMS::Survey</td><td>Referral, cessions, moratoriums, accumulation, limits, premium control, plan guard, bind checklist, surveys</td></tr>
+    <tr><td>Renewals</td><td>PIMS::Renewals, PIMS::Invitation</td><td>Renewal quotes and invitations with working-day deadlines</td></tr>
+    <tr><td>Documents and workflow</td><td>PIMS::Docs, PIMS::Correspondence, PIMS::Diary, PIMS::Inbox, PIMS::Complaints</td><td>Text documents, letters, diaries, tasks, complaints</td></tr>
+    <tr><td>Reports</td><td>PIMS::Report, PIMS::Bordereau, PIMS::Summary2, PIMS::Statements, PIMS::AuditExport</td><td>CSV registers with formula-injection protection, bordereau, portfolio summary, statements, audit export</td></tr>
+    <tr><td>Admin and operations</td><td>PIMS::Admin, PIMS::Backup, PIMS::Integrity, PIMS::Glossary, PIMS::Glossary2, PIMS::History</td><td>Users, roles, lookups, labels, backup and restore, integrity checks, history</td></tr>
+    <tr><td>Batch</td><td>PIMS::Jobs, bin/run_jobs.pl</td><td>Ten scheduled jobs, logged runs, exit codes</td></tr>
+    <tr><td>Screens</td><td>web/pims.cgi</td><td>72 action branches in one dispatch chain</td></tr>
+  </table>
+</section>
+
+<section id="implemented">
+  <h2>Implemented surface and limitations</h2>
+  <table>
+    <tr><th>Area</th><th>Status</th></tr>
+    <tr><td>Authentication, sessions, lockout, forced password change</td><td>Implemented and tested</td></tr>
+    <tr><td>Role-based authorization enforced in business functions</td><td>Implemented and tested (5 roles)</td></tr>
+    <tr><td>Customers, properties, policies (quote, referral, bind, endorse, renew, cancel)</td><td>Implemented and tested</td></tr>
+    <tr><td>Claims (reserve, payment limits, close, fraud, recoveries, SLA)</td><td>Implemented and tested</td></tr>
+    <tr><td>Billing (invoices, payments, allocation, instalments, fees, ledger, premium tax)</td><td>Implemented and tested</td></tr>
+    <tr><td>Producers and commissions</td><td>Implemented and tested</td></tr>
+    <tr><td>Underwriting, reinsurance cessions, moratoriums, accumulation, surveys, bind checklist</td><td>Implemented and tested</td></tr>
+    <tr><td>Renewal invitations with working-day deadlines</td><td>Implemented and tested; lapse runs as a batch job</td></tr>
+    <tr><td>Documents, letters and tasks</td><td>Implemented and tested; text only, no file upload</td></tr>
+    <tr><td>CSV reports, bordereau, ageing, portfolio summary</td><td>Implemented and tested</td></tr>
+    <tr><td>Batch jobs (10) and runner</td><td>Implemented and tested; <strong>scheduling not registered</strong> (<code>bin/register_jobs_task.ps1</code> <strong>Not run</strong>)</td></tr>
+    <tr><td>Modules without web screens</td><td>Limits, PlanGuard, Fees, Allocation, PremiumCheck, Summary2, Glossary2: tested as modules, <strong>not wired to screens</strong></td></tr>
+    <tr><td>Browser screens</td><td>Served and exercised through HTTP; <strong>Not tested in a graphical browser</strong></td></tr>
+    <tr><td>Thick desktop client</td><td><strong>Not applicable</strong> as built (web CGI, agreed in compatibility profile)</td></tr>
+    <tr><td>Seed size</td><td>488 operational records against a 500 target: <strong>not met</strong></td></tr>
+    <tr><td>Security limits</td><td>Demo PBKDF2 cost; no TLS; backups are not encrypted; test server single-threaded and loopback-only</td></tr>
+  </table>
+</section>
+
+<section id="verification">
+  <h2>Verification status</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th><th>Command or evidence</th></tr>
+    <tr><td>Full automated suite (43 <code>.t</code> files)</td><td class="num">1,092 ok, 0 not ok</td><td><code>run_tests.bat</code> with <code>PERL</code> set; exit 0; <code>ALL SUITES PASSED</code></td></tr>
+    <tr><td>t/acceptance.pl (HTTP, restart, persistence)</td><td class="num">16 of 16 ok</td><td>Part of <code>run_tests.bat</code>, exit 0</td></tr>
+    <tr><td>Seed on scratch database</td><td>Exit 0; users 10, customers 100, policies 150</td><td><code>bin/init_db.pl --db &lt;scratch&gt;</code>; see STATUS.md</td></tr>
+    <tr><td>Operational seed records</td><td class="num">488 (target 500): <strong>not met</strong></td><td>Counted from the scratch database</td></tr>
+    <tr><td>Foreign-key and integrity checks</td><td>0 violations; integrity ok</td><td><code>PRAGMA foreign_key_check</code>, <code>PRAGMA integrity_check</code></td></tr>
+    <tr><td>Graphical browser / layout (1024x768)</td><td><strong>Not tested</strong></td><td>No browser automation run</td></tr>
+    <tr><td>Historical stack (Perl 5.8, PostgreSQL 8.0, Windows 2000/XP)</td><td><strong>Not run</strong></td><td>Not installed or available on this machine</td></tr>
+    <tr><td>Scheduled job registration</td><td><strong>Not run</strong></td><td>Script written; no Task Scheduler entry created</td></tr>
+    <tr><td>Documentation links (this page)</td><td>Relative links checked</td><td>Tag balance and link targets checked by script</td></tr>
+  </table>
+  <p class="note">Full narrative and limitations: <a href="STATUS.md">STATUS.md</a>. Session usage: <a href="token-usage-and-time.html">token-usage-and-time.html</a>.</p>
+</section>
+
+</main>
+</body>
+</html>

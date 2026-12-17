@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Token usage and time - Property Insurance Management Demo</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background: #e9ecef; margin: 0; color: #222; }
+  header { background: #5a4a8a; color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+  main { max-width: 1000px; margin: 20px auto; padding: 0 12px; }
+  section { background: #fff; border-radius: 6px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  h2 { margin: 0 0 12px; font-size: 18px; color: #5a4a8a; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d0d5db; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; }
+  td.num { text-align: right; white-space: nowrap; }
+  .cards { display: flex; flex-wrap: wrap; gap: 10px; }
+  .card { flex: 1 1 180px; border: 1px solid #d0d5db; border-radius: 6px; padding: 10px 12px; background: #fafbfc; }
+  .card .v { font-size: 22px; font-weight: bold; color: #5a4a8a; }
+  .card .l { font-size: 12px; color: #555; }
+  .unavail { font-weight: bold; color: #8a4a00; }
+  .note { font-size: 12px; color: #555; margin-top: 8px; }
+  code { font-family: Consolas, monospace; font-size: 13px; }
+  a { color: #5a4a8a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Token usage and time</h1>
+  <p>Property Insurance Management Demo. Snapshot taken 2026-12-16 at 22:18 +0530 (16:48 UTC). This snapshot replaces the earlier one (16:26 +0530).</p>
+</header>
+<main>
+
+<section id="summary-cards">
+  <h2>Summary cards</h2>
+  <div class="cards">
+    <div class="card"><div class="v">100,235</div><div class="l">Tokens in this session's context window (snapshot)</div></div>
+    <div class="card"><div class="v">25%</div><div class="l">Of a 400,000-token context window</div></div>
+    <div class="card"><div class="v">92%</div><div class="l">Auto-compaction threshold (reported)</div></div>
+    <div class="card"><div class="v unavail">Unavailable</div><div class="l">Cumulative tokens, input vs output, cost</div></div>
+    <div class="card"><div class="v unavail">Unavailable</div><div class="l">Active or wall-clock time from message records</div></div>
+  </div>
+  <p class="note">Only the context-window reading is recorded. Totals across all turns, token types and cost are not available to the assistant, so they are not estimated.</p>
+</section>
+
+<section id="tokens-by-type">
+  <h2>Tokens by type</h2>
+  <p>Breakdown of the context-window reading at snapshot time (source: <code>get_usage</code>, session <code>self</code>):</p>
+  <table>
+    <tr><th>Category</th><th class="num">Tokens</th><th class="num">Share of window (reported)</th></tr>
+    <tr><td>Messages (conversation and tool results)</td><td class="num">63,622</td><td class="num">16%</td></tr>
+    <tr><td>System tools</td><td class="num">13,434</td><td class="num">3%</td></tr>
+    <tr><td>System prompt</td><td class="num">10,387</td><td class="num">3%</td></tr>
+    <tr><td>MCP tools</td><td class="num">8,984</td><td class="num">2%</td></tr>
+    <tr><td>Skills</td><td class="num">3,808</td><td class="num">1%</td></tr>
+    <tr><th>Total in context</th><th class="num">100,235</th><th class="num">25%</th></tr>
+  </table>
+  <p class="note">This is a single snapshot of context occupancy, not cumulative billed usage. Percentages are as reported and are rounded, so they sum to 25%. Input and output token counts per request are <span class="unavail">unavailable</span>.</p>
+</section>
+
+<section id="by-model">
+  <h2>By model</h2>
+  <p class="unavail">Unavailable. The session record does not provide a per-model breakdown to the assistant, so none is shown.</p>
+</section>
+
+<section id="by-phase">
+  <h2>By phase</h2>
+  <p class="unavail">Unavailable. Phase boundaries are not recorded with token counts. The work broadly followed these phases, with no token or time figures attached:</p>
+  <table>
+    <tr><th>Phase (narrative only)</th><th>Work done</th></tr>
+    <tr><td>Toolchain probe</td><td>Checked Perl, DBI, compilers, databases; downloaded and verified portable Perl</td></tr>
+    <tr><td>Foundation</td><td>Config, money, DB guard, security, audit; schema</td></tr>
+    <tr><td>Domain modules</td><td>Customers, policies, claims, billing, underwriting, documents, reports, jobs, lifecycle, admin, extras, and the later ledger, producer, tax, import, survey, consent, invitation and checklist modules</td></tr>
+    <tr><td>Front end</td><td>CGI screens for the main areas; defect fixes from acceptance testing</td></tr>
+    <tr><td>Verification</td><td>Unit, integration and HTTP acceptance suites; <code>run_tests.bat</code> (1,092 ok)</td></tr>
+    <tr><td>Documentation</td><td>README, STATUS, project summary, this page</td></tr>
+  </table>
+</section>
+
+<section id="timeline">
+  <h2>Timeline</h2>
+  <table>
+    <tr><th>Time (UTC)</th><th>Time (local, +0530)</th><th>Event (recorded)</th></tr>
+    <tr><td>Not recorded</td><td>Not recorded</td><td>Per-message timestamps are not available to the assistant, so no timeline entries are recorded.</td></tr>
+    <tr><td>2026-12-16 16:48</td><td>2026-12-16 22:18</td><td>Snapshot of this document, taken after the final test run (exit 0, 1,092 ok) and the final line count (10,036 code lines)</td></tr>
+  </table>
+  <p class="note">Wall-clock duration and active-time estimates are <span class="unavail">unavailable</span>: the session does not expose message timestamps from which to compute them. No duration has been estimated.</p>
+</section>
+
+<section id="not-shown">
+  <h2>What this does not show</h2>
+  <ul>
+    <li>Cumulative input, output or cached token counts across all turns.</li>
+    <li>Per-model or per-request usage, or any cost figure.</li>
+    <li>Active time, idle time or request latency.</li>
+    <li>Usage for any other session.</li>
+    <li>Plan limits: reported as not applicable (inference routed through the organization's own provider).</li>
+  </ul>
+</section>
+
+<section id="method">
+  <h2>How these numbers were produced</h2>
+  <ul>
+    <li><strong>Context occupancy:</strong> read from the session usage report (<code>get_usage</code>, session <code>self</code>) at the snapshot time. Source for the 100,235 figure.</li>
+    <li><strong>Source size and test counts:</strong> from <code>loc_count.sh</code> (output in <code>docs/loc_output.txt</code>) and <code>run_tests.bat</code>, re-run after the final edit. See <a href="project-summary.html">project-summary.html</a>.</li>
+    <li><strong>No estimates:</strong> token totals, cost, model breakdown, phase timing and wall-clock figures were not available and have not been estimated or filled in.</li>
+    <li><strong>Deduplication:</strong> not applicable, because no per-request usage records were available to deduplicate.</li>
+  </ul>
+  <p class="note">Related: <a href="project-summary.html">project-summary.html</a>, <a href="STATUS.md">STATUS.md</a>, <a href="../README.md">README.md</a>.</p>
+</section>
+
+</main>
+</body>
+</html>
